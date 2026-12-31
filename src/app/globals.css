@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Design tokens — diambil dari Figma Variables (SIMOVIS)
+   ============================================================ */
+@theme {
+  /* Brand */
+  --color-primary: #560084;
+  --color-on-primary: #fcf6ff;
+  --color-secondary: #ebe8ed;
+  --color-on-secondary: #2f0048;
+  --color-primary-container: rgb(86 0 132 / 0.06); /* #5600840f */
+
+  /* Surface */
+  --color-surface: #ffffff;
+  --color-surface-container: #f7f5f8;
+  --color-surface-container-high: #f2eff3;
+  --color-surface-container-low: #fbfafc;
+
+  /* Text */
+  --color-ink: #262626; /* font-primary */
+  --color-ink-2: #666666; /* font-secondary */
+  --color-ink-3: #999999; /* font-tertiary */
+
+  --color-outline: #e8e5ea; /* outline-variant */
+  --color-outline-strong: #b2b2b2; /* outline (hover field) */
+  --color-gray-100: #fbfafb;
+  --color-header-row: #ebe8ed;
+
+  /* Button — state mengikuti Design System Figma (Buttons: 5 hierarki × 5 state) */
+  --color-btn-primary-hover: #3c005b;
+  --color-btn-primary-pressed: #2f0048;
+  --color-btn-primary-disabled: #b4a8bb;
+  --color-btn-secondary-hover: #b4a8bb;
+  --color-btn-secondary-pressed: #7f6d8b;
+  --color-btn-secondary-disabled: #f7f6f8;
+  --color-btn-destructive-hover: #f2c4c5;
+  --color-btn-destructive-pressed: #f2c4c5;
+  --color-btn-destructive-disabled: #ffebeb;
+  --color-btn-destructive-on-disabled: #ffcdce;
+  --color-btn-outline-hover: #f9edff;
+  --color-btn-outline-pressed: #f2daff;
+  --color-btn-ghost-hover: #f7f5f8;
+  --color-btn-ghost-pressed: #f2eff3;
+
+  /* Danger */
+  --color-danger: #dd0000;
+  --color-danger-container: rgb(255 205 206 / 0.44); /* #ffcdce70 */
+
+  /* Typography */
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+
+  /* Radius */
+  --radius-xs: 4px;
+  --radius-md: 12px;
+
+  /* Shadow — token Figma: xs #0C11150D · sm #0C111514 · md #0C11151A */
+  --shadow-xs: 0 1px 2px 0 rgb(12 17 21 / 0.05);
+  --shadow-sm: 0 1px 2px 0 rgb(12 17 21 / 0.08);
+  --shadow-md: 0 4px 6px -1px rgb(12 17 21 / 0.1);
+  --shadow-modal: 0 4px 6px -1px rgb(12 17 21 / 0.1);
+
+  /* Motion — halus, singkat, natural (gaya Apple HIG) */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-soft: cubic-bezier(0.45, 0, 0.2, 1);
+
+  --animate-fade-in: fade-in 240ms var(--ease-out-soft) both;
+  --animate-rise-in: rise-in 320ms var(--ease-out-soft) both;
+  --animate-modal-in: modal-in 280ms var(--ease-out-soft) both;
+  --animate-overlay-in: fade-in 220ms var(--ease-out-soft) both;
+  --animate-sheet-in: sheet-in 320ms var(--ease-out-soft) both;
+  --animate-bbox: bbox-pulse 1.8s var(--ease-in-out-soft) infinite;
+  --animate-live: live-pulse 2s var(--ease-in-out-soft) infinite;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes rise-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes modal-in {
+    from { opacity: 0; transform: scale(0.97) translateY(4px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  @keyframes sheet-in {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bbox-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+  @keyframes live-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.25px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+button {
+  cursor: pointer;
+  font: inherit;
+}
+
+/* Di dalam layer base agar bisa dikalahkan utilitas komponen (mis. cincin fokus tombol) */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+::selection {
+  background: rgb(86 0 132 / 0.15);
+}
+
+/* Hormati preferensi pengguna: matikan gerak non-esensial */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -2,11 +2,7 @@
 
 Dashboard monitoring kepatuhan APD (alat pelindung diri) berbasis kamera. Proyek **slicing UI/UX** dari desain Figma, frontend saja.
 
-**Demo:** _tambahkan tautan Vercel di sini_ · **Login demo:** isi username & password apa saja.
-
-![Login](docs/screenshots/login.jpg)
-![Monitoring](docs/screenshots/monitoring.jpg)
-![Analisis APD](docs/screenshots/analisis.jpg)
+**Demo:** https://simovis-pmld-ugm-2026.vercel.app · **Login demo:** isi username & password apa saja.
 
 ## Fitur
 
